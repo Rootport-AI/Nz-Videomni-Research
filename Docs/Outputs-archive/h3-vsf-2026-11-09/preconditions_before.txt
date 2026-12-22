@@ -1,0 +1,54 @@
+点検: before
+date: 2026-11-09 01:04:57
+
+== git branch --show-current
+dev
+== git rev-parse HEAD
+d2c2da4ad4d9605db0660c37ccac6538e498f543
+== git log --oneline -1
+d2c2da4 H3 Retake: 敵対的レビューの反映（コードのコメント・文書の古い記述と重複を整理。挙動の変更なし）
+== git status --short (empty below = clean)
+ M engine_h3/dit.py
+ M engine_h3/lowvram.py
+ M engine_h3/pipeline_h3.py
+ M engine_h3/worker.py
+ M mcp_server/tools/generate.py
+ M services/engines/h3/adapter.py
+ M tests/test_engine_h3_adapter.py
+ M tests/test_h3_engine.py
+ M tests/test_h3_worker_chain.py
+?? Docs/Outputs-archive/h3-vsf-2026-11-09/
+?? engine_h3/vsf.py
+== nvidia-smi --query-gpu=memory.used,memory.total --format=csv
+memory.used [MiB], memory.total [MiB]
+775 MiB, 16376 MiB
+== python processes (Get-CimInstance; empty = none)
+pid=53424 ppid=61640 python.exe
+    "S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\.venv\Scripts\python.exe" Docs\Outputs-archive\h3-vsf-2026-11-09\preconditions.py before
+pid=12168 ppid=53424 python.exe  [この点検そのもの]
+    "S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\.python\cpython-3.12.9-windows-x86_64-none\python.exe" Docs\Outputs-archive\h3-vsf-2026-11-09\preconditions.py before
+== worker processes (engine.worker / engine_h3.worker; empty = none)
+== AviUtl2 (aviutl2.exe; empty = not running)
+== nvidia-smi (full)
+Mon Nov  9 01:04:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   40C    P8              9W /  285W |     775MiB /  16376MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+（起動中のアプリの一覧は、個人の環境の情報なので伏せた）
++-----------------------------------------------------------------------------------------+
+
+判定: 問題なし（終了コード 0）

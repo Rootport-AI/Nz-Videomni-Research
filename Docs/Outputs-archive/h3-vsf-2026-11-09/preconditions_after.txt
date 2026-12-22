@@ -1,0 +1,46 @@
+点検: after
+date: 2026-11-09 01:51:03
+
+== git branch --show-current
+dev
+== git rev-parse HEAD
+ad0c1180e4390ebac136bb47837e0f65e8e8be82
+== git log --oneline -1
+ad0c118 H3 VSF: アダプタが neg_method=vsf の nag_enabled を受理（NAG 方式は 422 のまま。台帳 §1-127）
+== git status --short (empty below = clean)
+ M Docs/PENDING_TASKS.md
+ M Docs/VERIFICATION_LOG.md
+?? Docs/Outputs-archive/h3-vsf-2026-11-09/
+== nvidia-smi --query-gpu=memory.used,memory.total --format=csv
+memory.used [MiB], memory.total [MiB]
+773 MiB, 16376 MiB
+== python processes (Get-CimInstance; empty = none)
+pid=60156 ppid=52712 python.exe
+    "S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\.venv\Scripts\python.exe" Docs\Outputs-archive\h3-vsf-2026-11-09\preconditions.py after
+pid=54124 ppid=60156 python.exe  [この点検そのもの]
+    "S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\.python\cpython-3.12.9-windows-x86_64-none\python.exe" Docs\Outputs-archive\h3-vsf-2026-11-09\preconditions.py after
+== worker processes (engine.worker / engine_h3.worker; empty = none)
+== AviUtl2 (aviutl2.exe; empty = not running)
+== nvidia-smi (full)
+Mon Nov  9 01:51:04 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| 42%   50C    P8             10W /  285W |     773MiB /  16376MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+（起動中のアプリの一覧は、個人の環境の情報なので伏せた）
++-----------------------------------------------------------------------------------------+
+
+判定: 問題なし（終了コード 0）

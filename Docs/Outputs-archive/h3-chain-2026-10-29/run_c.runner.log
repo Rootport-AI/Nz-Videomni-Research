@@ -1,0 +1,23 @@
+﻿--- nvidia-smi (compute processes) ---
+pid, process_name, used_gpu_memory [MiB]
+（起動中のアプリの一覧は、個人の環境の情報なので伏せた）
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4070 Ti SUPER, 354 MiB, 16376 MiB
+[13:53:27] selfcheck: --selfcheck
+    exit 0 in 3.2 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\selfcheck.json
+[13:53:31] c0_gate: --name c0_gate --width 640 --height 384 --overlap 22 --strength 1.0 --inject noise --attention sdpa --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c0.json --decode both --save-latents --fingerprint --recheck-clip0
+    exit 0 in 512.7 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c0_gate.json
+[14:02:03] c1_base: --name c1_base --overlap 22 --strength 1.0 --inject noise --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --decode both --save-latents
+    exit 0 in 1389.6 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json
+[14:25:13] c3_inject_clean: --name c3_inject_clean --overlap 22 --strength 1.0 --inject clean --decode both --reuse-clip0 Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --save-latents
+    exit 0 in 1004.3 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c3_inject_clean.json
+[14:41:57] c2_strength05: --name c2_strength05 --overlap 22 --strength 0.5 --inject noise --decode both --reuse-clip0 Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --save-latents
+    exit 0 in 1097.1 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c2_strength05.json
+[15:00:14] c4_overlap5: --name c4_overlap5 --overlap 5 --strength 1.0 --inject noise --decode both --reuse-clip0 Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --save-latents
+    exit 0 in 1014.6 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c4_overlap5.json
+[15:17:09] c5_overlap39: --name c5_overlap39 --overlap 39 --strength 1.0 --inject noise --decode both --reuse-clip0 Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --save-latents
+    exit 0 in 993.7 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c5_overlap39.json
+[15:33:43] c7_control: --name c7_control --strength 0 --decode perclip --reuse-clip0 Docs\Outputs-archive\h3-chain-2026-10-29\c1_base.json --attention sage --prompts Docs\Outputs-archive\h3-chain-2026-10-29\prompts_c.json --save-latents
+    exit 0 in 922.5 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\c7_control.json
+[15:49:05] analysis: --c1 c1_base --c3 c3_inject_clean --c7 c7_control
+    exit 0 in 69.2 s -> S:\OriginalApps\12_Nz-LTX23-AviUtl2\Nz-Videomni\Docs\Outputs-archive\h3-chain-2026-10-29\analysis.json

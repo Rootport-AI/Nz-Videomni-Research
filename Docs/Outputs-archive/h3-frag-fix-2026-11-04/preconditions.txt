@@ -1,0 +1,47 @@
+このファイルは `outputs/h3-frag-fix-2026-11-04/preconditions.txt` の複写です（2026-11-04）。
+
+date: 2026-11-04 01:10:53
+== git branch --show-current
+dev
+== git log --oneline -1
+bcf0caa MiniMax H3: テキストエンコーダーの段のセグメントが GPU に返らない件を直す（台帳 §1-271）
+== git status --short (empty below = clean)
+== nvidia-smi memory.used MiB
+610
+== python processes (Get-CimInstance; empty = none)
+== worker orphans (engine.worker / engine_h3.worker)
+
+
+ProcessId : 64436
+Name      : bash.exe
+
+ProcessId : 33012
+Name      : bash.exe
+
+ProcessId : 38200
+Name      : bash.exe
+
+
+
+== AviUtl2
+Wed Nov  4 01:10:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   42C    P8              6W /  285W |     615MiB /  16376MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+（起動中のアプリの一覧は、個人の環境の情報なので伏せた）
++-----------------------------------------------------------------------------------------+
+note: the 3 bash.exe matches above are this check's own shell (their command line contains the search pattern itself); no python.exe and no worker process exists.
