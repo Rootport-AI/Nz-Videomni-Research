@@ -1,0 +1,12 @@
+gradio_ui/handlers.py
+gradio_ui/batch.py
+gradio_ui/generation_shared.py
+gradio_ui/api_client.py
+gradio_ui/ui.py
+mcp_server/tools/generate.py
+services/engines/ltx/adapter.py
+services/engines/ltx25/adapter.py
+services/engines/h3/adapter.py
+api/models.py
+api/generate.py
+api/generate_chain.py

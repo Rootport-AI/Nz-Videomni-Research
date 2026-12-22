@@ -1,0 +1,3 @@
+tests/test_gradio_handlers.py
+tests/test_ltx25_adapter.py
+tests/test_gradio_ltx_batch_i2v.py

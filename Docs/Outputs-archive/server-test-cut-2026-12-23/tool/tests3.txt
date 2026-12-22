@@ -1,0 +1,3 @@
+tests/test_ltx25_adapter.py
+tests/test_ltx_runner_payload.py
+tests/test_mcp_tools_generate.py
